@@ -1,5 +1,8 @@
 FROM node:22-alpine
 
+# Pull in Alpine security fixes and a newer npm than the base image bundles.
+RUN apk upgrade --no-cache && npm install -g npm@11.21.3
+
 # Set working directory
 WORKDIR /app
 
